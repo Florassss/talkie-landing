@@ -1,0 +1,7 @@
+[data-theme="orchid"]{--bg:#171019;--text:#FFF2FA;--muted:#D2BCCD;--line:#594355;--accent-text:#F3A8DC;--action:#F3A8DC;--action-hover:#FFD0EF;--pointer:#F3A8DC;--glass:#2C1D30;--wallpaper:radial-gradient(ellipse at 75% 32%,#9B5187,transparent 64%),linear-gradient(140deg,#412546,#231C34 75%);--selected:#442941}
+[data-theme="mint"]{--bg:#101B1B;--text:#F2FFFA;--muted:#B8D1CA;--line:#3B5751;--accent-text:#8EF2CF;--action:#8EF2CF;--action-hover:#C2FFE9;--pointer:#8EF2CF;--glass:#172D2B;--wallpaper:radial-gradient(ellipse at 75% 32%,#3F8272,transparent 64%),linear-gradient(140deg,#27454A,#182631 75%);--selected:#24463D}
+.theme-picker button::before{content:"";display:inline-block;width:.62rem;height:.62rem;border-radius:50%;background:var(--swatch);margin-right:.38rem}
+[data-theme-choice="indigo"]{--swatch:#8B8CFF}
+[data-theme-choice="lime"]{--swatch:#DCFC83}
+[data-theme-choice="orchid"]{--swatch:#F3A8DC}
+[data-theme-choice="mint"]{--swatch:#8EF2CF}

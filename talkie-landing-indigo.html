@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en" data-theme="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talkie — Talk, without the AI slop</title>
+<style>
+:root{color-scheme:dark;--bg:#101211;--text:#ECEEED;--muted:#ADB5B2;--accent-text:#A5A6FF;--line:#373B39}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #A5A6FF;outline-offset:4px}button:disabled{cursor:wait}.wrap{max-width:1200px;margin:auto;padding:0 30px}header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}.brand{display:inline-flex;gap:10px;align-items:center;font-size:23px;font-weight:750;letter-spacing:-.06em}.mark{display:inline-grid;place-items:center;background:var(--accent-text);color:#101211;width:33px;height:33px;border-radius:10px;letter-spacing:0;font-size:19px}nav{display:flex;align-items:center;gap:22px}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent-text);color:#101211;border:1px solid transparent;border-radius:10px;padding:11px 17px;font-weight:700}.outline{color:var(--text);border-color:#444947;background:#202221}.hero{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;padding:78px 0 58px}.eyebrow{color:var(--accent-text);font:600 13px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}h1,h2,h3,p{margin:0}h1{font-size:clamp(50px,6vw,83px);line-height:.98;letter-spacing:-.085em;margin:16px 0 23px}h2{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.065em}h3{font-size:22px;letter-spacing:-.045em}.sub{color:var(--muted);max-width:43ch;font-size:18px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.stage{border:1px solid #444947;border-radius:24px;background:radial-gradient(ellipse at 80% 30%,#515296,transparent 62%),linear-gradient(145deg,#30314B,#1C1C24 72%,#373860);padding:14px;box-shadow:0 25px 80px #0006;overflow:hidden}.menubar{height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;color:#fff;font-size:13px}.menubar button{border:0;color:#fff;background:#202221;border-radius:6px;padding:3px 8px}.desktop{position:relative;min-height:320px;padding:30px 15px 55px;overflow:hidden}.window{background:#171918;border:1px solid #444947;border-radius:12px;box-shadow:0 12px 30px #1c142a99;overflow:hidden}.titlebar{background:#272A29;display:flex;gap:12px;align-items:center;padding:9px 12px;font-size:13px;color:#ECEEED}.traffic{letter-spacing:3px;color:#c090b5}.editor{padding:18px 13px 57px;font:clamp(11px,1.5vw,14px)/1.8 ui-monospace,monospace;white-space:pre-wrap;color:#ECEEED}.editor strong{color:#FF6369;font-weight:600}.panel{position:absolute;right:10px;top:8px;width:min(240px,85%);padding:13px;background:#1C1C24;border:1px solid #676887;border-radius:13px;box-shadow:0 10px 28px #20133188}.panel span{display:block;color:#ADB5B2;font-size:13px}.caption{position:absolute;bottom:12px;right:11px;left:24px;padding:12px 14px;border:1px solid #555671;border-radius:13px;background:#1C1C24F5;box-shadow:0 8px 24px #21162f88;font-size:14px}.caption b{color:var(--accent-text);display:block}.pointer{position:absolute;bottom:91px;right:17%;color:var(--accent-text);font-size:23px;text-shadow:0 1px 4px #201331;pointer-events:none}.pointer.active{animation:point .4s ease-out}@keyframes point{from{transform:translate(25px,20px);opacity:0}}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px}.controls button{font-size:14px}.controls .button{padding:7px 11px}.demo-meta{color:#fff;font-size:13px;margin-left:auto}progress{display:block;width:100%;height:4px;accent-color:var(--accent-text);margin-top:13px}.scenes{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}.scenes button{background:#171918;border:1px solid var(--line);color:var(--text);border-radius:30px;padding:7px 12px;font-size:14px}.scenes button[aria-pressed=true]{background:#28294B;color:var(--accent-text);border-color:#6E70FF}.section{padding:52px 0;border-top:1px solid var(--line)}.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:34px}.roles article{border-left:1px solid #444947;padding-left:17px}.roles p,.privacy{color:var(--muted);margin-top:8px}.icon{color:var(--accent-text);font-size:24px}.signup{background:#171918;border:1px solid #444947;border-radius:22px;padding:clamp(21px,5vw,58px);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}form label{display:block;margin-bottom:6px}form .row{display:flex;flex-wrap:wrap;gap:8px}input{min-width:0;flex:1 1 185px;border:1px solid #444947;background:#202221;border-radius:10px;padding:10px 12px;color:var(--text)}.hint{color:#ADB5B2;font-size:14px;margin-top:9px}footer{padding:26px 0 42px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}@media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding-top:48px}.sub{max-width:55ch}}@media(max-width:570px){.wrap{padding:0 16px}.roles,.signup{grid-template-columns:1fr}.desktop{padding-left:0;padding-right:0}.stage{padding:10px}.roles{gap:22px}nav a:first-child{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pointer.active{animation:none}}
+
+.button:not(.outline){background:#6E70FF;color:#101211}
+.button:not(.outline):hover{background:#8B8CFF}
+.pointer{position:static;display:inline-block;margin-left:9px;color:#8B8CFF;transform:rotate(180deg)}
+.pointer.active{animation:point .4s ease-out}
+@media(prefers-reduced-motion:reduce){.pointer.active{animation:none}}
+
+:root{--action:#6E70FF;--action-hover:#8B8CFF;--pointer:#8B8CFF;--glass:#1C1C24;--wallpaper:radial-gradient(ellipse at 80% 30%,#515296,transparent 62%),linear-gradient(145deg,#30314B,#1C1C24 72%,#373860);--selected:#28294B}
+[data-theme="lime"]{--bg:#111114;--text:#F7F4EE;--muted:#BDB7C5;--line:#494054;--accent-text:#DCFC83;--action:#DCFC83;--action-hover:#ECFFB3;--pointer:#DCFC83;--glass:#211A2C;--wallpaper:radial-gradient(ellipse at 80% 30%,#9E82B7,transparent 62%),linear-gradient(145deg,#504568,#312C48 72%,#674C7A);--selected:#343C25}
+.button:not(.outline){background:var(--action)}
+.button:not(.outline):hover{background:var(--action-hover)}
+.stage{background:var(--wallpaper)}
+.panel,.caption,.menubar button,.signup,.outline{background:var(--glass)}
+.pointer{color:var(--pointer)}
+.scenes button[aria-pressed=true],.theme-picker button[aria-pressed=true]{background:var(--selected);color:var(--accent-text);border-color:var(--accent-text)}
+.theme-picker{display:flex;gap:7px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-bottom:10px;color:var(--muted);font-size:14px}
+.theme-picker button{background:var(--glass);border:1px solid var(--line);color:var(--text);border-radius:30px;padding:4px 10px}
+.mark{display:inline-flex;align-items:center;justify-content:center;gap:3px;background:var(--action);color:#101211;flex-shrink:0}
+.mark i{display:block;width:3px;height:9px;border-radius:3px;background:currentColor}
+.mark i:nth-child(2){height:17px}
+.mark i:nth-child(3){height:12px}
+.mark.mini{width:16px;height:16px;border-radius:4px;gap:2px;vertical-align:middle}
+.mark.mini i{width:2px;height:5px}
+.mark.mini i:nth-child(2){height:10px}
+.mark.mini i:nth-child(3){height:7px}
+.study-link{display:inline-block;margin-top:10px;color:var(--accent-text);text-decoration:underline;text-underline-offset:4px}
+.beta{font-size:12px;letter-spacing:.025em;color:var(--accent-text);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+
+.artifact {margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--glass)}
+.artifact h3 {font-size:18px}
+.artifact-label {color:var(--accent-text);font-size:13px}
+.flow {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.flow strong {padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--selected);font-size:14px}
+.flow > span {color:var(--accent-text)}
+.artifact p {margin-top:6px;color:var(--muted)}
+.artifact .button {margin-top:8px;padding:5px 10px}
+@media (prefers-reduced-motion:no-preference) {
+  .flow > * {animation:appear .35s ease-out both;animation-delay:calc(var(--step, 0) * 130ms)}
+  @keyframes appear {from {opacity:0;transform:translateX(-6px)}}
+}
+</style>
+<link rel="stylesheet" href="talkie-palettes.css">
+<style>
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px;text-align:left}
+.source-grid div{min-width:0;padding:7px 9px;border-radius:8px;background:var(--selected);border:1px solid var(--line)}
+.source-grid b,.source-grid span{display:block;font-size:13px}
+.source-grid b{color:var(--accent-text)}
+.source-grid span{color:var(--text);overflow-wrap:anywhere}
+
+#sourceContext{margin:10px 0;padding:0 8px}
+#sourceContext .source-grid{margin-top:4px}
+</style><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}h1{letter-spacing:-.018em;line-height:1.12}h2{letter-spacing:-.045em}</style><style>
+body {background:radial-gradient(ellipse at 50% 35%,#090a0d,var(--bg) 85%)}
+#liquid-field {
+  position:fixed; inset:0; width:100%; height:100%; pointer-events:none;
+  opacity:.46;
+  mask-image:radial-gradient(ellipse 55% 45% at 50% 40%,#0002 15%,#0006 49%,#000 100%);
+}
+.wrap {position:relative}
+.hero .sub {line-height:1.55;text-wrap:pretty}
+</style><style>
+.stage {
+  padding:clamp(16px,3vw,28px);
+  background:radial-gradient(ellipse at 90% 0%,var(--selected),transparent 72%),var(--glass);
+  border-color:var(--line);
+}
+.demo-top {display:flex;align-items:center;gap:12px;text-align:left}
+.demo-top strong {display:block;font-size:17px}
+.demo-top #panelState {display:block;color:var(--muted);font-size:13px}
+.demo-mark {width:40px;height:40px;border-radius:12px}
+.shortcut {display:flex;gap:4px;margin-left:auto}
+.shortcut kbd {padding:2px 7px;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+.question-card {margin:20px 0 10px;padding:13px 16px;background:var(--selected);border-radius:12px}
+.question-card span,.response-card b {font-size:13px;color:var(--accent-text)}
+.question-card p {font-size:clamp(18px,2.2vw,24px);font-weight:620;line-height:1.25;margin-top:4px}
+.screen-peek {margin:10px 0;color:var(--muted);font-size:14px}
+.screen-peek summary {cursor:pointer;padding:5px 0}
+.screen-peek summary span:first-child {margin-right:8px;color:var(--text)}
+.screen-peek #context {white-space:pre-line;margin:5px 0}
+.response-card {min-height:92px;margin:12px 0;padding:12px 0;border-top:1px solid var(--line)}
+.response-card p {margin-top:4px;line-height:1.45}
+#sourceContext {padding:0}
+</style><style>
+.response-card {position:relative;padding-right:28px}
+#demo-cursor {
+  position:absolute;
+  top:14px;
+  right:5px;
+  width:16px;
+  height:16px;
+  border:2px solid var(--accent-text);
+  border-radius:50%;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #demo-cursor:not([hidden]) {animation:cursor-arrive .4s ease-out both}
+  @keyframes cursor-arrive {from {opacity:0;transform:translate(8px,10px)}}
+}
+</style><style>
+.workspace-preview {margin:18px 0 8px;padding:14px;border-radius:12px;background:var(--selected)}
+.workspace-file {font-weight:650;margin-bottom:7px}
+.workspace-preview #context {white-space:pre-line;color:var(--muted);font-size:14px}
+.workspace-preview #detail {display:block;font-size:14px;margin-top:6px}
+.overlay-preview {min-height:70px;padding:4px 0 8px}
+.cursor-indicator {width:26px;height:26px;display:grid;place-items:center;margin-bottom:5px;color:#8b8cff}
+.cursor-indicator > span {grid-area:1/1}
+.cursor-ring,.cursor-spinner {width:17px;height:17px;border:2px solid currentColor;border-radius:50%}
+.cursor-wave,.cursor-spinner {display:none}
+.cursor-wave i {width:3px;height:9px;border-radius:5px;background:currentColor}
+.cursor-wave i:nth-child(2) {height:17px}
+.cursor-wave i:nth-child(3) {height:12px}
+.cursor-spinner {border-right-color:transparent}
+[data-phase="listen"] .cursor-wave {display:flex;align-items:center;gap:3px}
+[data-phase="think"] .cursor-spinner {display:block}
+[data-phase="listen"] .cursor-ring,[data-phase="think"] .cursor-ring {display:none}
+.overlay-caption {width:min(100%,320px);padding:11px 13px;border:1px solid #ffffff24;border-radius:12px;background:var(--glass);box-shadow:0 12px 32px #0005}
+.overlay-caption #question,.source-labels {font-size:13px;color:var(--muted)}
+.overlay-caption #caption {margin-top:5px;font-size:15px}
+.overlay-caption .source-labels {display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
+.source-labels span {padding:1px 7px;border-radius:12px;background:#ffffff18}
+@media (prefers-reduced-motion:no-preference) {
+  .cursor-spinner {animation:cursor-spin .8s linear infinite}
+  .cursor-wave i {animation:cursor-listen .45s ease-in-out infinite alternate}
+  .cursor-wave i:nth-child(2) {animation-delay:.15s}
+  @keyframes cursor-spin {to {transform:rotate(360deg)}}
+  @keyframes cursor-listen {to {transform:scaleY(.44)}}
+}
+</style><style>
+.stage .scenes {
+  margin:0 0 16px;
+  padding-bottom:10px;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+}
+.stage .scenes button {
+  border:0;
+  border-radius:0;
+  background:transparent;
+  padding:4px 0;
+  color:var(--muted);
+}
+.stage .scenes button[aria-pressed="true"] {color:var(--accent-text);box-shadow:0 2px var(--accent-text)}
+.workspace-preview.is-proposal {
+  max-height:220px;
+  overflow:auto;
+  background:var(--bg);
+  border:1px solid var(--line);
+  scrollbar-width:thin;
+}
+.is-proposal #context h4 {margin:11px 0 3px;color:var(--text);font-size:14px}
+.is-proposal #context p {margin:0}
+</style><style>
+.brand-halo {
+  display:inline-block;
+  flex:none;
+  width:21px;
+  height:21px;
+  border:2px solid #9693ff;
+  border-radius:50%;
+  background:radial-gradient(circle,#6b65f522,transparent 68%);
+  box-shadow:inset 0 0 3px #a09bffad, 0 0 4px #918aff80, 0 0 12px #7771fa45;
+}
+</style><style>
+.app-ring-badge {display:inline-grid;place-items:center;flex:none;width:32px;aspect-ratio:1;border-radius:9px;background:linear-gradient(145deg,#9b98ff,#615cee);box-shadow:0 4px 18px #7771fa66}
+.app-ring-badge::after {content:"";width:29%;aspect-ratio:1;border:2px solid #fff;border-radius:50%;box-shadow:0 0 5px #ffffff70}
+
+#artifact {background:linear-gradient(155deg,#232325,#211e2a);border-color:#ffffff25;color:#f5f4f8}
+.sidebar-heading {display:flex;align-items:center;gap:10px}
+.sidebar-filters {display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.sidebar-filters button {padding:2px 9px;border-radius:999px;border:1px solid #ffffff26;background:#ffffff07;color:#cbc9d0;font-size:13px}
+.sidebar-filters button[aria-pressed="true"] {background:#8b8cff33;border-color:#8b8cff;color:#fff}
+#diagram,#note,.sidebar-empty {border:1px solid #ffffff23;border-radius:10px;padding:12px}
+.sidebar-empty {border-style:dashed}
+#who .roles {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+#who .roles article {padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:16px;background:var(--glass)}
+@media(max-width:620px){#who .roles{grid-template-columns:1fr}}
+</style><style>
+.demo-layout {position:relative;display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate}
+.demo-main {min-width:0}
+.demo-layout #artifact {
+  margin:0;
+  min-width:0;
+  border-radius:0 12px 12px 0;
+  border-width:0 0 0 1px;
+  box-shadow:-14px 0 30px #0003;
+}
+.sidebar-close,.sidebar-open {
+  color:var(--text);
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:7px;
+}
+.sidebar-close {margin-left:auto;min-width:28px;min-height:28px}
+.sidebar-open {padding:4px 8px;font-size:14px;margin-bottom:8px}
+@media(min-width:1100px),(min-width:680px) and (max-width:850px) {
+  .demo-layout:has(#artifact:not([hidden])) {grid-template-columns:minmax(0,1fr) minmax(205px,44%);gap:12px}
+}
+@media(max-width:679px),(min-width:851px) and (max-width:1099px) {
+  .demo-layout #artifact {position:absolute;z-index:2;inset:0 0 0 auto;width:min(88%,280px);overflow:auto}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .demo-layout #artifact:not([hidden]) {animation:sidebar-arrive .24s ease-out}
+  @keyframes sidebar-arrive {from {transform:translateX(18px);opacity:0}}
+}
+</style><script>
+const arrivingFromHalo = new URLSearchParams(location.search).get('reveal') === 'halo';
+if (arrivingFromHalo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('halo-arrival');
+}
+</script>
+<style>
+@media(prefers-reduced-motion:no-preference) {
+  .halo-arrival body::after {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:100;
+    pointer-events:none;
+    background:#141322;
+    animation:halo-page-reveal 560ms ease-out both;
+  }
+  .halo-arrival #demo {animation:halo-demo-reveal 620ms ease-out both}
+  @keyframes halo-page-reveal {from {opacity:1} to {opacity:0;visibility:hidden}}
+  @keyframes halo-demo-reveal {from {opacity:.6;transform:translateY(8px)} to {opacity:1;transform:none}}
+}
+</style></head>
+<body><canvas id="liquid-field" aria-hidden="true"></canvas><div class="wrap">
+<header><a class="brand" href="./" data-palette-link aria-label="Talkie intro"><span class="brand-halo" aria-hidden="true"></span>Talkie <span class="beta">Beta</span></a><nav aria-label="Main"><a href="#who">Who it’s for</a><a class="button" href="#waitlist">Join the beta</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div><p class="eyebrow">A voice companion for your screen</p><h1 id="headline">Talk, without the AI slop</h1><p class="sub">Ask about what’s on your screen. Talkie connects it to your work and talks it through with you.</p><div class="actions"><a class="button" href="#waitlist">Join the Mac beta</a><a class="button outline" href="#demo" id="watch">Play demo</a></div></div>
+<div id="demo"><div class="theme-picker" role="group" aria-label="Color palette">
+<button type="button" data-theme-choice="lime" aria-pressed="true">Lime + Violet</button>
+<button type="button" data-theme-choice="indigo" aria-pressed="false">Indigo</button>
+<button type="button" data-theme-choice="orchid" aria-pressed="false">Orchid + Plum</button>
+<button type="button" data-theme-choice="mint" aria-pressed="false">Mint + Slate</button>
+</div><div class="stage" aria-label="Interactive Talkie simulation">
+<div class="scenes" aria-label="Try a scenario"><button type="button" aria-pressed="true">Ask about a design</button><button type="button" aria-pressed="false">Draw a diagram</button><button type="button" aria-pressed="false">Save a study note</button></div>
+<div class="demo-layout"><div class="demo-main">
+<div class="demo-top">
+<strong id="workspace-name"></strong>
+<span class="shortcut"><kbd>⌃</kbd><kbd>⌥</kbd></span>
+</div>
+<div class="workspace-preview" id="workspace-preview" tabindex="0" role="region" aria-label="Workspace preview">
+<p class="workspace-file" id="file"></p>
+<div id="context"></div><strong id="detail"></strong>
+</div>
+<div class="overlay-preview" id="overlay" data-phase="ready">
+<div class="cursor-indicator" aria-hidden="true">
+<span class="cursor-ring"></span><span class="cursor-wave"><i></i><i></i><i></i></span><span class="cursor-spinner"></span>
+</div>
+<div class="overlay-caption" role="status" id="overlay-caption" hidden>
+<p id="question"></p>
+<p id="caption"></p>
+<div id="sourceContext" class="source-labels" hidden></div>
+</div>
+</div>
+<button type="button" class="sidebar-open" id="sidebar-open" aria-controls="artifact" aria-expanded="false" hidden>Open Talkie sidebar</button>
+</div>
+<section class="artifact" id="artifact" aria-label="Talkie sidebar" hidden>
+<div class="sidebar-heading"><span class="app-ring-badge" aria-hidden="true"></span><strong>Talkie</strong><button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close Talkie sidebar">×</button></div>
+<div class="sidebar-filters" role="group" aria-label="Filter sidebar">
+<button type="button" data-sidebar-filter="all" aria-pressed="true">All</button>
+<button type="button" data-sidebar-filter="diagram" aria-pressed="false">Diagrams</button>
+<button type="button" data-sidebar-filter="lists" aria-pressed="false">Lists</button>
+<button type="button" data-sidebar-filter="drafts" aria-pressed="false">Drafts</button>
+<button type="button" data-sidebar-filter="pinned" aria-pressed="false">★ Pinned</button>
+</div>
+<p class="sidebar-empty" id="sidebar-empty" hidden>No items in this view.</p>
+<div id="diagram" hidden>
+<h3>Draft sync after reconnect</h3>
+<div class="flow" aria-label="Save edit and queue it, reconnect and send it, then clear it after confirmation">
+<strong>Save and queue edit</strong><span aria-hidden="true" style="--step:1">→</span>
+<strong style="--step:2">Reconnect and send</strong><span aria-hidden="true" style="--step:3">→</span>
+<strong style="--step:4">Clear on confirmation</strong>
+</div>
+<p>If the send fails, the edit stays queued for the next attempt.</p>
+</div>
+<div id="note" hidden>
+<h3>Chain rule reminder</h3>
+<p>Differentiate the outer function, then multiply by the derivative of the inner function. For (x² + 1)³, the inner function is x² + 1.</p>
+<button class="button outline" type="button" id="pinNote" aria-pressed="false">☆ Pin note</button>
+<span class="hint" id="noteStatus" role="status"></span>
+</div>
+</section></div>
+<div class="controls"><button type="button" id="play" class="button">▶ Play scene</button><button type="button" id="sound" class="button outline" aria-pressed="false">Voice off</button><span class="demo-meta">Simulated demo</span></div><progress id="progress" aria-label="Demo progress" max="10" value="0"></progress></div>
+</div>
+</section>
+<section class="section" id="who"><h2>For builders and learners</h2>
+<div class="roles">
+<article><h3>Builders</h3><p>Ask why your coding agent chose a design while the proposal is still on screen. Talkie walks you through the tradeoff or draws the flow.</p><a class="study-link" id="builder-demo" href="#demo">Try the design demo</a></article>
+<article><h3>Learners</h3><p>Ask about the step that lost you. Talkie explains it in the context of your notes and saves the takeaway for later.</p><a class="study-link" id="study" href="#demo">Try the study demo</a></article>
+</div><p class="privacy">Talkie captures screen context when you ask or follow up. Requests go to the provider you choose.</p></section>
+<section class="section" id="waitlist"><div class="signup"><div><h2>Get the first Mac beta.</h2><p class="privacy">The waitlist is for the installable Talkie beta.</p></div><div><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLScW24AzDZF2fgbbRjgDwqMuTl1iI1DH_OMELRiAynhcVWCOug/viewform">Join the waitlist</a><p class="hint">We’ll use your email to contact you about the Mac beta.</p></div></div></section>
+</main><footer><span>Talkie for macOS</span></footer></div>
+<script src="talkie-palettes.js"></script>
+<script src="talkie-waves.js"></script>
+<script>
+const proposal = 'Codex · Proposed draft-sync design';
+const proposalSections = [
+  ['Overview', 'Allow draft editing offline and carry pending changes across app restarts. Keep the UI responsive while sync catches up in the background.'],
+  ['Local persistence', 'Write the current draft and its outbox operation in the same transaction. Store the draft ID, base revision, and a stable operation ID with each edit.'],
+  ['Reconnect and delivery', 'Drain the outbox in order when the connection returns. Retry transient failures with backoff. The server deduplicates requests by operation ID and confirms each successful write.'],
+  ['Conflicts and recovery', 'Keep pending edits until confirmation. If the server revision has changed, preserve the local draft and surface a conflict before attempting to overwrite either version.'],
+  ['Rollout and testing', 'Gate background sync behind a flag. Cover restart during a pending write, duplicate delivery, conflicting revisions, and reconnect after a long offline session.']
+];
+const scenes = [
+  {
+    app:'Codex', file:proposal, detail:'Open decision: can the outbox live in the existing local database?',
+    question:'Why do we need both a local draft and an outbox?',
+    answer:'The local draft is what you see and edit. The outbox is the list of changes the server hasn’t confirmed yet. If the app quits after you type, the draft brings your text back and the outbox tells sync what to send. They can live in the same database.',
+    showSources:true
+  },
+  {
+    app:'Codex', file:proposal, detail:'Focus: what happens when the connection returns?',
+    question:'Can you draw what happens to an edit after I reconnect?',
+    answer:'The app sends the queued edit when it reconnects. It clears the queue entry after the server confirms it. If the send fails, the edit stays queued. I drew that flow in the sidebar.',
+    artifact:'diagram', showSources:true
+  },
+  {app:'Notes', file:'Calculus · Practice problem', context:'Find the derivative\n\nf(x) = (x² + 1)³', detail:'Hint: identify the inner function', question:'Where did the extra 2x come from? Save this to my notes.', answer:'It comes from differentiating the inner function, x squared plus one. I added a chain rule reminder to your sidebar. Pin it to keep it in Talkie Notes.', source:'Active window · Calculus notes', artifact:'note'}
+];
+const get = id => document.getElementById(id);
+const choices = [...document.querySelectorAll('.scenes button')];
+const voice = new Audio();
+voice.preload = 'auto';
+function playAnswer() {
+  voice.currentTime = 0;
+  voice.play().catch(error => {
+    if (error.name === 'AbortError') return;
+    audio = false;
+    get('sound').textContent = 'Voice off';
+    get('sound').setAttribute('aria-pressed', 'false');
+  });
+}
+const sceneDurations = [18, 15, 13];
+let selected = 0;
+let elapsed = 0;
+let timer;
+let phase = '';
+let audio = false;
+
+function render() {
+  const scene = scenes[selected];
+  const next = elapsed === 0 ? 'ready' : elapsed < .8 ? 'listen' : elapsed < 1.2 ? 'think' : 'answer';
+  get('progress').value = elapsed;
+  if (next === phase) return;
+  phase = next;
+  get('overlay').dataset.phase = phase;
+  get('overlay-caption').hidden = phase === 'ready' || phase === 'listen';
+  get('caption').textContent = phase === 'think' ? 'Looking at your screen…' : scene.answer;
+  get('sourceContext').hidden = phase !== 'answer';
+  const artifact = phase === 'answer' ? scene.artifact : undefined;
+  setSidebarOpen(Boolean(artifact));
+  if (artifact) filterSidebar(artifact === 'diagram' ? 'diagram' : 'all');
+  if (phase === 'answer' && audio) playAnswer();
+}
+
+function pause() {
+  clearInterval(timer);
+  timer = undefined;
+  get('play').textContent = elapsed >= sceneDurations[selected] ? '↻ Replay scene' : elapsed ? '▶ Resume' : '▶ Play scene';
+}
+function load(index) {
+  pause();
+  voice.pause();
+  selected = index;
+  voice.src = `talkie-voice-${index + 1}.wav`;
+  voice.load();
+  get('progress').max = sceneDurations[index];
+  elapsed = 0;
+  phase = '';
+  get('pinNote').setAttribute('aria-pressed', 'false');
+  get('pinNote').textContent = '☆ Pin note';
+  get('noteStatus').textContent = '';
+  const scene = scenes[index];
+  for (const [id, value] of Object.entries({question:`“${scene.question}”`,file:scene.file,detail:scene.detail})) get(id).textContent = value;
+  const documentBody = get('context');
+  documentBody.textContent = scene.context || '';
+  get('workspace-preview').scrollTop = 0;
+  get('workspace-preview').classList.toggle('is-proposal', scene.app === 'Codex');
+  if (scene.app === 'Codex') {
+    for (const [heading, text] of proposalSections) {
+      const title = document.createElement('h4');
+      const paragraph = document.createElement('p');
+      title.textContent = heading;
+      paragraph.textContent = text;
+      documentBody.append(title, paragraph);
+    }
+  }
+  const workspace = scene.app === 'Notes' ? 'School notes' : 'Coding agent';
+  get('workspace-name').textContent = workspace;
+  const sources = scene.showSources ? ['Codex · Draft sync', workspace, 'code · drafts'] : [workspace];
+  get('sourceContext').replaceChildren('From ', ...sources.map(label => {
+    const chip = document.createElement('span');
+    chip.textContent = label;
+    return chip;
+  }));
+  choices.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+  get('play').textContent = '▶ Play scene';
+  render();
+}
+let haloAutoplay;
+function start() {
+  clearTimeout(haloAutoplay);
+  if (timer) return;
+  if (elapsed >= sceneDurations[selected]) load(selected);
+  get('play').textContent = 'Ⅱ Pause';
+  if (!elapsed) { elapsed = .1; render(); }
+  timer = setInterval(() => {
+    elapsed = Math.min(sceneDurations[selected], elapsed + .1);
+    render();
+    if (elapsed >= sceneDurations[selected]) pause();
+  }, 100);
+}
+choices.forEach((button,index) => button.addEventListener('click', () => {load(index);start();}));
+get('play').addEventListener('click', () => {if(timer){pause();voice.pause();}else {start();if (phase === 'answer' && audio && voice.paused) voice.play().catch(() => {});}});
+get('watch').addEventListener('click', start);
+function setSidebarOpen(open) {
+  get('artifact').hidden = !open;
+  get('sidebar-open').hidden = open || phase !== 'answer' || !scenes[selected].artifact;
+  get('sidebar-open').setAttribute('aria-expanded', String(open));
+}
+get('sidebar-close').addEventListener('click', () => {
+  setSidebarOpen(false);
+  get('sidebar-open').focus();
+});
+get('sidebar-open').addEventListener('click', () => {
+  setSidebarOpen(true);
+  get('sidebar-close').focus();
+});
+const sidebarFilters = [...document.querySelectorAll('[data-sidebar-filter]')];
+function filterSidebar(filter) {
+  const artifact = scenes[selected].artifact;
+  const pinned = get('pinNote').getAttribute('aria-pressed') === 'true';
+  const showDiagram = artifact === 'diagram' && ['all', 'diagram'].includes(filter);
+  const showNote = artifact === 'note' && (filter === 'all' || (filter === 'pinned' && pinned));
+  get('diagram').hidden = !showDiagram;
+  get('note').hidden = !showNote;
+  get('sidebar-empty').hidden = showDiagram || showNote;
+  sidebarFilters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sidebarFilter === filter)));
+}
+sidebarFilters.forEach(button => button.addEventListener('click', () => filterSidebar(button.dataset.sidebarFilter)));
+get('builder-demo').addEventListener('click', () => {load(0);start();});
+get('study').addEventListener('click', () => {load(scenes.findIndex(scene => scene.artifact === 'note'));start();});
+get('sound').addEventListener('click', () => {
+  audio = !audio;
+  get('sound').textContent = audio ? 'Voice on' : 'Voice off';
+  get('sound').setAttribute('aria-pressed', audio);
+  if (!audio) voice.pause();
+  else if (phase === 'answer') playAnswer();
+});
+get('pinNote').addEventListener('click', () => {
+  const pinned = get('pinNote').getAttribute('aria-pressed') === 'true';
+  get('pinNote').setAttribute('aria-pressed', String(!pinned));
+  get('pinNote').textContent = pinned ? '☆ Pin note' : '★ Pinned';
+  filterSidebar(pinned ? 'all' : 'pinned');
+  get('noteStatus').textContent = pinned ? ' Unpinned' : ' Saved in this demo';
+});
+load(0);
+if (arrivingFromHalo) {
+  const revealDelay = document.documentElement.classList.contains('halo-arrival') ? 560 : 0;
+  haloAutoplay = setTimeout(start, revealDelay);
+}
+</script><script>
+if (arrivingFromHalo) {
+  const cleanUrl = new URL(location.href);
+  cleanUrl.searchParams.delete('reveal');
+  try { history.replaceState(history.state, '', cleanUrl.href); } catch {}
+}
+</script></body></html>
