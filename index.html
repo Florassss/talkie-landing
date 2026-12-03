@@ -216,6 +216,14 @@ footer{margin-top:var(--s9);border-top:1px solid var(--hairline)}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
+<!-- Visit counting: GoatCounter, no cookies. Invite links (?ref=CODE) show up as the referrer "invite: CODE". -->
+<script>
+window.goatcounter = {referrer: (() => {
+  const inviteCode = new URLSearchParams(location.search).get('ref');
+  return inviteCode ? 'invite: ' + inviteCode.slice(0, 40) : null;
+})()};
+</script>
+<script data-goatcounter="https://talkie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -336,7 +344,7 @@ footer{margin-top:var(--s9);border-top:1px solid var(--hairline)}
         <div><dt>Where it goes</dt><dd>From your Mac straight to the provider you chose.</dd></div>
         <div><dt>Logs</dt><dd>Release builds never log your questions or answers.</dd></div>
         <div><dt>Never read</dt><dd>Password managers and System Settings.</dd></div>
-        <div><dt>Analytics</dt><dd>Off.</dd></div>
+        <div><dt>Analytics</dt><dd>Off in the app. This website counts visits anonymously, without cookies.</dd></div>
       </dl>
     </div>
   </section>
@@ -374,11 +382,15 @@ footer{margin-top:var(--s9);border-top:1px solid var(--hairline)}
 </dialog>
 
 <script>
+/* Events for GoatCounter; does nothing if the counter hasn't loaded or is blocked */
+const countEvent = (name, title) => window.goatcounter?.count?.({path: name, title, event: true});
+
 /* Demo video: our play pill first, native controls once started */
 const player = document.querySelector('.player');
 const video = document.getElementById('demo-video');
 const playButton = player.querySelector('.play');
 playButton.addEventListener('click', () => {
+  countEvent('play-walkthrough', 'Played the walkthrough');
   video.controls = true;
   video.play();
   video.focus();
@@ -441,6 +453,8 @@ document.querySelectorAll('[data-open-dialog]').forEach(control => control.addEv
   event.preventDefault();
   opener = control;
   dialog.showModal();
+  const fromHero = Boolean(control.closest('.hero'));
+  countEvent(fromHero ? 'join-open-hero' : 'join-open-nav', fromHero ? 'Opened Join from the hero' : 'Opened Join from the nav');
   dialog.querySelector('[data-slot=input]').focus();
 }));
 dialog.querySelector('[data-slot=dialog-close]').addEventListener('click', () => dialog.close());
@@ -480,6 +494,7 @@ document.querySelectorAll('[data-waitlist]').forEach(form => {
     try {
       await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[EMAIL_ENTRY]: email})});
       status.innerHTML = '<span class="dot"></span>You’re on the list. We’ll write when your spot opens.';
+      countEvent('join-sent', 'Joined the waitlist');
       input.value = '';
     } catch {
       status.dataset.tone = 'error';
