@@ -71,9 +71,6 @@ kbd{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;paddin
 [data-slot=button]:active{transform:scale(.97)}
 [data-slot=button][data-size=lg]{height:50px;padding:0 var(--s5);border-radius:var(--r-card);font-size:16px}
 [data-slot=button][disabled]{opacity:.6;cursor:progress}
-[data-slot=button][data-variant=outline]{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--border)}
-[data-slot=button][data-variant=outline]:hover{background:var(--raised)}
-.download-note{flex-basis:100%;margin:0;font-size:13px;color:var(--text-3)}
 
 /* Nav */
 [data-slot=nav]{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);background:#0C0D0FB8;border-bottom:1px solid transparent;transition:border-color .2s}
@@ -190,6 +187,11 @@ footer{margin-top:var(--s9);border-top:1px solid var(--hairline)}
 .status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--talkie)}
 .status:empty{display:none}
 .status[data-tone=error]{color:var(--red400)}
+.dialog-form[hidden]{display:none}
+.download{display:none;gap:var(--s3);margin-top:var(--s5)}
+.download[data-ready]{display:grid}
+.download [data-slot=button]{width:100%}
+.download .note{margin:0;font-size:13px;color:var(--text-3)}
 
 /* Responsive */
 @media (max-width:900px){
@@ -251,9 +253,7 @@ window.goatcounter = {referrer: (() => {
     <p class="sub">Hold <kbd aria-label="Control">⌃</kbd> <kbd aria-label="Option">⌥</kbd> and ask. Talkie sees your screen and knows your recent Claude Code and Codex sessions. Diagrams and drafts land in a sidebar you can click into.</p>
     <div class="actions">
       <button data-slot="button" data-size="lg" type="button" data-open-dialog>Join the Mac beta</button>
-      <a data-slot="button" data-size="lg" data-variant="outline" href="https://github.com/Florassss/talkie-landing/releases/latest/download/Talkie-tester.dmg" data-download>Download for Mac</a>
       <span>macOS 14.2+ · free beta</span>
-      <p class="download-note">Early test build, not yet signed by Apple. After the first open, go to System Settings › Privacy &amp; Security and click “Open Anyway”. Talkie then lives in your menu bar.</p>
     </div>
   </div>
 
@@ -373,7 +373,7 @@ window.goatcounter = {referrer: (() => {
       </div>
       <button data-slot="dialog-close" type="button" aria-label="Close">×</button>
     </div>
-    <p data-slot="dialog-description" id="dialog-desc">Leave your email. When an installable build is ready for you, we’ll write once with the download.</p>
+    <p data-slot="dialog-description" id="dialog-desc">Leave your email and download the Mac test build right away. We’ll write when there’s a new version.</p>
     <form class="dialog-form" data-waitlist novalidate>
       <div data-slot="field">
         <label for="email-dialog">Email</label>
@@ -383,14 +383,16 @@ window.goatcounter = {referrer: (() => {
       <button data-slot="button" data-size="lg" type="submit">Join the Mac beta</button>
       <p class="status" role="status"></p>
     </form>
+    <div class="download" data-download-step>
+      <a data-slot="button" data-size="lg" href="https://github.com/Florassss/talkie-landing/releases/latest/download/Talkie-tester.dmg" data-download>Download Talkie for Mac</a>
+      <p class="note">Early test build, not yet signed by Apple. After the first open, go to System Settings › Privacy &amp; Security and click “Open Anyway”. Talkie then lives in your menu bar, as a small ring at the top right.</p>
+    </div>
   </div>
 </dialog>
 
 <script>
 /* Events for GoatCounter; does nothing if the counter hasn't loaded or is blocked */
 const countEvent = (name, title) => window.goatcounter?.count?.({path: name, title, event: true});
-
-document.querySelectorAll('[data-download]').forEach(link => link.addEventListener('click', () => countEvent('download-dmg', 'Downloaded the Mac test build')));
 
 /* Demo video: our play pill first, native controls once started */
 const player = document.querySelector('.player');
@@ -468,6 +470,8 @@ dialog.querySelector('[data-slot=dialog-close]').addEventListener('click', () =>
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => opener?.focus());
 
+document.querySelectorAll('[data-download]').forEach(link => link.addEventListener('click', () => countEvent('download-dmg', 'Downloaded the Mac test build')));
+
 /* Waitlist: posts the email to the existing Talkie Beta Waitlist Google Form */
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScW24AzDZF2fgbbRjgDwqMuTl1iI1DH_OMELRiAynhcVWCOug/formResponse';
 const EMAIL_ENTRY = 'entry.1863770685';
@@ -500,9 +504,14 @@ document.querySelectorAll('[data-waitlist]').forEach(form => {
     delete status.dataset.tone;
     try {
       await fetch(FORM_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[EMAIL_ENTRY]: email})});
-      status.innerHTML = '<span class="dot"></span>You’re on the list. We’ll write when your spot opens.';
+      status.innerHTML = '<span class="dot"></span>You’re in. Here’s the download.';
       countEvent('join-sent', 'Joined the waitlist');
       input.value = '';
+      form.hidden = true;
+      const downloadStep = form.parentElement.querySelector('[data-download-step]');
+      downloadStep.prepend(status);
+      downloadStep.toggleAttribute('data-ready', true);
+      downloadStep.querySelector('[data-download]').focus();
     } catch {
       status.dataset.tone = 'error';
       status.textContent = 'Couldn’t send. Check your connection and try again.';
