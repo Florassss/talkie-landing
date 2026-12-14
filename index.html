@@ -129,6 +129,13 @@ section.wrap{padding-top:var(--s9)}
 .ask .q{align-self:flex-start;padding:10px 14px;border-radius:var(--r-caption) var(--r-caption) var(--r-caption) 4px;background:var(--you-tint);border:1px solid var(--indigo800);color:var(--indigo200);font:500 17px/1.35 var(--sf)}
 .ask .a{display:flex;gap:10px;font-size:15px;line-height:1.45}
 .ask .a .dot{margin-top:6px}
+.captures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.capture h3{display:flex;align-items:center;gap:10px;font:700 22px/1.2 var(--sf);letter-spacing:-.02em}
+.capture p{color:var(--text-2);font-size:16px}
+.capture ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--text-2);font-size:15px}
+.capture .keys{align-self:flex-start;display:flex;gap:4px}
+.capture .keys kbd{font-size:20px}
+.soon{padding:3px 8px;border-radius:999px;background:var(--you-tint);border:1px solid var(--indigo800);color:var(--indigo200);font:600 11px/1 var(--sf);letter-spacing:.04em;text-transform:uppercase}
 .ask .did{margin-top:auto;align-self:flex-start;padding:4px 9px;border-radius:999px;background:var(--track);color:var(--text-3);font-size:12px}
 .asks-foot{margin-top:var(--s5);color:var(--text-3);font-size:15px}
 .asks-foot b{color:var(--text);font-weight:500}
@@ -211,6 +218,7 @@ footer{margin-top:var(--s9);border-top:1px solid var(--hairline)}
   .play{padding:11px 16px 11px 14px;font-size:14px}
   section.wrap{padding-top:var(--s8)}
   .asks{grid-template-columns:1fr}
+  .captures{grid-template-columns:1fr}
   .privacy-panel{padding:var(--s6) var(--s5)}
   .privacy-panel dl div{grid-template-columns:1fr;gap:2px}
   .foot .meta{margin-left:0;width:100%}
@@ -239,6 +247,7 @@ window.goatcounter = {referrer: (() => {
       <ul class="nav-links" id="site-nav">
         <li><a href="#demo">Demo</a></li>
         <li><a href="#how">How it works</a></li>
+        <li><a href="#capture">Capture</a></li>
         <li><a href="#privacy">Privacy</a></li>
       </ul>
     </nav>
@@ -338,14 +347,43 @@ window.goatcounter = {referrer: (() => {
     </ol>
   </section>
 
+  <section class="wrap" id="capture" aria-labelledby="capture-title">
+    <div class="head">
+      <p class="eyebrow">Capture</p>
+      <h2 id="capture-title">Show it instead of typing it.</h2>
+    </div>
+    <div class="captures">
+      <article data-slot="card" class="capture">
+        <div class="keys" aria-label="Command Shift 2"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>2</kbd></div>
+        <h3>Screenshots</h3>
+        <p>Freeze every screen, drag out what matters and mark it up. Talkie writes the message for you.</p>
+        <ul>
+          <li>Pen, box, arrow and text</li>
+          <li>Dictate with ⌃⌥, or let Talkie tidy what you typed</li>
+          <li>Send to Claude, Slack, the app you were in, or the clipboard</li>
+        </ul>
+      </article>
+      <article data-slot="card" class="capture">
+        <div class="keys" aria-label="Command Shift 2"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>2</kbd></div>
+        <h3>Screen recordings <span class="soon">Coming soon</span></h3>
+        <p>Record your whole screen, a window or an area while you talk it through, with an optional camera bubble.</p>
+        <ul>
+          <li>Draw on the screen while it records</li>
+          <li>Trim it, and get a transcript plus a title and summary from Talkie</li>
+          <li>Send the video to Slack or the app you were in. It stays a file on your Mac, with no upload to a video host.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
   <section class="wrap" id="privacy" aria-labelledby="privacy-title">
     <div class="privacy-panel">
       <div class="head">
         <p class="eyebrow">Privacy</p>
-        <h2 id="privacy-title">Nothing is captured until you hold ⌃⌥.</h2>
+        <h2 id="privacy-title">Nothing is captured until you ask.</h2>
       </div>
       <dl>
-        <div><dt>Capture</dt><dd>Only while you hold the keys, or reply right after an answer.</dd></div>
+        <div><dt>Capture</dt><dd>Only while you hold ⌃⌥, reply right after an answer, or press ⌘⇧2 to capture.</dd></div>
         <div><dt>Where it goes</dt><dd>From your Mac straight to the provider you chose.</dd></div>
         <div><dt>Logs</dt><dd>Release builds never log your questions or answers.</dd></div>
         <div><dt>Never read</dt><dd>Password managers and System Settings.</dd></div>
@@ -359,7 +397,7 @@ window.goatcounter = {referrer: (() => {
 <footer>
   <div class="wrap foot">
     <a class="brand" href="#top"><span class="shared" aria-hidden="true"></span>Talkie</a>
-    <nav aria-label="Footer"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav>
+    <nav aria-label="Footer"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#capture">Capture</a><a href="#privacy">Privacy</a></nav>
     <span class="meta">For macOS 14.2+ · beta</span>
   </div>
 </footer>
@@ -441,7 +479,7 @@ const observer = new IntersectionObserver(entries => {
     navLinks.forEach(link => link.setAttribute('aria-current', String(link.hash === '#' + entry.target.id)));
   });
 }, {rootMargin: '-40% 0px -55% 0px'});
-['demo', 'how', 'privacy'].forEach(id => observer.observe(document.getElementById(id)));
+['demo', 'how', 'capture', 'privacy'].forEach(id => observer.observe(document.getElementById(id)));
 
 const menuToggle = document.querySelector('.menu-toggle');
 const navList = document.getElementById('site-nav');
