@@ -71,6 +71,9 @@ kbd{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;paddin
 [data-slot=button]:active{transform:scale(.97)}
 [data-slot=button][data-size=lg]{height:50px;padding:0 var(--s5);border-radius:var(--r-card);font-size:16px}
 [data-slot=button][disabled]{opacity:.6;cursor:progress}
+[data-slot=button][data-variant=outline]{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--border)}
+[data-slot=button][data-variant=outline]:hover{background:var(--raised)}
+.download-note{flex-basis:100%;margin:0;font-size:13px;color:var(--text-3)}
 
 /* Nav */
 [data-slot=nav]{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);background:#0C0D0FB8;border-bottom:1px solid transparent;transition:border-color .2s}
@@ -248,7 +251,9 @@ window.goatcounter = {referrer: (() => {
     <p class="sub">Hold <kbd aria-label="Control">⌃</kbd> <kbd aria-label="Option">⌥</kbd> and ask. Talkie sees your screen and knows your recent Claude Code and Codex sessions. Diagrams and drafts land in a sidebar you can click into.</p>
     <div class="actions">
       <button data-slot="button" data-size="lg" type="button" data-open-dialog>Join the Mac beta</button>
+      <a data-slot="button" data-size="lg" data-variant="outline" href="https://github.com/Florassss/talkie-landing/releases/latest/download/Talkie-tester.dmg" data-download>Download for Mac</a>
       <span>macOS 14.2+ · free beta</span>
+      <p class="download-note">Early test build, not yet signed by Apple. After the first open, go to System Settings › Privacy &amp; Security and click “Open Anyway”. Talkie then lives in your menu bar.</p>
     </div>
   </div>
 
@@ -384,6 +389,8 @@ window.goatcounter = {referrer: (() => {
 <script>
 /* Events for GoatCounter; does nothing if the counter hasn't loaded or is blocked */
 const countEvent = (name, title) => window.goatcounter?.count?.({path: name, title, event: true});
+
+document.querySelectorAll('[data-download]').forEach(link => link.addEventListener('click', () => countEvent('download-dmg', 'Downloaded the Mac test build')));
 
 /* Demo video: our play pill first, native controls once started */
 const player = document.querySelector('.player');
